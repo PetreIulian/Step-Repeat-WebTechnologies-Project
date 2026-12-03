@@ -1,0 +1,155 @@
+/* --- Status timeline --- */
+.timeline {
+      display: flex;
+      gap: 8px;
+}
+
+.step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+}
+
+/* the line between two markers */
+.step:not(:first-child)::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      right: calc(50% + 18px);
+      width: calc(100% - 28px);
+      height: 2px;
+      background-color: var(--border);
+}
+
+.step.done:not(:first-child)::before,
+.step.current:not(:first-child)::before {
+      background-color: var(--black);
+}
+
+.marker {
+      width: 28px;
+      height: 28px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+}
+
+.step.done .marker {
+      background-color: var(--black);
+      border-color: var(--black);
+      color: var(--background);
+}
+
+.step.current .marker {
+      background-color: var(--primary-accents);
+      border-color: var(--primary-accents);
+      color: #1F2524;
+}
+
+.step.done,
+.step.current {
+      color: var(--primary);
+}
+
+.step.current .step-label {
+      font-weight: 600;
+}
+
+/* --- Products --- */
+.items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+}
+
+.item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+}
+
+.item-image {
+      width: 70px;
+      height: 70px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 12px;
+}
+
+.item-details {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+}
+
+.item-name,
+.item-price {
+      font-size: 14px;
+      font-weight: 600;
+}
+
+.item-price {
+      white-space: nowrap;
+}
+
+/* --- Address, payment, totals --- */
+.info {
+      display: flex;
+      gap: 16px;
+}
+
+.info-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px;
+      border-radius: 16px;
+      background-color: var(--secondary-color);
+      line-height: 1.5;
+}
+
+.info-title {
+      font-family: var(--font-secondary);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+}
+
+.summary {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+}
+
+.summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+}
+
+.summary-line.total {
+      font-size: 18px;
+}
+
+@media (max-width: 768px) {
+      .info {
+            flex-direction: column;
+      }
+
+      .step-label {
+            font-size: 11px;
+      }
+}

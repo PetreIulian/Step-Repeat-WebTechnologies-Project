@@ -1,0 +1,42 @@
+.checkbox-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      cursor: pointer;
+}
+
+/* visually hidden, still focusable and announced */
+.native-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+}
+
+.checkbox {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: var(--background);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+}
+
+.checkbox.checked {
+      /* dark box with a light check, inverted in dark mode */
+      background-color: var(--black);
+      border-color: var(--black);
+      color: var(--background);
+}
+
+.native-input:focus-visible + .checkbox {
+      outline: 2px solid var(--primary-accents);
+      outline-offset: 2px;
+}

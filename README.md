@@ -73,3 +73,4 @@ in the list.
 ## Stage 8: routing and detail page
 Three pages behind React Router: the list, a detail page at `/tasks/:id`,
 and an about page, plus a 404 page. Component styles moved to CSS Modules.
+

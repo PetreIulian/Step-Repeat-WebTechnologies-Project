@@ -24,7 +24,7 @@ export default function ProductCard({ product, onAddToCart, addToFavorites }) {
       </Link>
 
       <div className={s["product-card-footer"]}>
-        <span className={s["product-price"]}>{product.price}RON</span>
+        <span className={s["product-price"]}>{product.price} RON</span>
         <button 
           className={s["add-to-cart-btn"]} 
           onClick={() => onAddToCart(product)}

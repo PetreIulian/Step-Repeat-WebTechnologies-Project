@@ -5,6 +5,8 @@
 .titleImg {
   width: 100%;
   max-height: 400px;
+  /* the letters are cut out of the photo: keep them white in both themes */
+  background-color: #FFFFFF;
 }
 
 .story {
@@ -19,7 +21,7 @@
   font-size: 2.5rem;
   text-align: center;
   margin-bottom: 30px;
-  color: #2C2B30;
+  color: var(--primary);
   letter-spacing: 1px;
 }
 
@@ -28,7 +30,7 @@
   font-size: 14px;
   line-height: 1.6;
   margin-bottom: 20px;
-  color: #333333;
+  color: var(--primary);
 }
 
 .gallery {
@@ -61,14 +63,14 @@
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
-  color: #1F2524;
+  color: var(--black);
 }
 
 .details p {
   font-family: 'Inter', sans-serif;
   font-size: 14px;
   margin-bottom: 15px;
-  color: #333333;
+  color: var(--primary);
 }
 
 .details a {

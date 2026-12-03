@@ -1,0 +1,17 @@
+.signed-in {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 12px;
+      background-color: var(--secondary-color);
+      font-size: 13px;
+}
+
+.signed-in button {
+      font-size: 12px;
+}
+
+.signed-in-text {
+      flex: 1;
+}

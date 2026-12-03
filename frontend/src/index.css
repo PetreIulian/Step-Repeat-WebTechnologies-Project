@@ -1,9 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Saira+Stencil+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Saira+Stencil+One&display=swap');
 
-:root[theme="light"], 
+/* [theme="light"] also matches elements, so a section like the footer can pin the light tokens */
+[theme="light"],
 :root:not([theme]) {
     --primary: #2C2B30;
     --secondary-color: #F7F7F7;
@@ -11,6 +9,13 @@
     --primary-accents: #F58F7C;
     --grey: #D6D6D6;
     --black: #1F2524;
+    --background: #FFFFFF;
+    --border: #E8E8E7;
+    --muted: #727472;
+    --accent-tint: #FFF1ED;
+    --success: #356353;
+    --success-tint: #EDF4EF;
+    --danger: #B3261E;
     
     --font-title: 'Saira Stencil One';
     --font-main: 'Poppins', sans-serif;
@@ -25,6 +30,13 @@
     --primary-accents: #F27860;
     --grey: #3A3A3C;
     --black: #FFFFFF;
+    --background: #0A0A0A;
+    --border: #3A3A3C;
+    --muted: #9A9B9A;
+    --accent-tint: #FFF1ED;
+    --success: #356353;
+    --success-tint: #EDF4EF;
+    --danger: #B3261E;
     
     --font-title: 'Saira Stencil One';
     --font-main: 'Poppins', sans-serif;
@@ -40,6 +52,13 @@
     text-decoration: none;
 }
 
+body {
+    background-color: var(--background);
+    color: var(--primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a,
 a:visited {
     color: inherit;
 }

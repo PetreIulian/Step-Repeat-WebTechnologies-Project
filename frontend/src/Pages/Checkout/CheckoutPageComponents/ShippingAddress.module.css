@@ -1,0 +1,32 @@
+.address-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+}
+
+.address-option {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: none;
+      color: var(--primary);
+      font-family: var(--font-paragraph);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.address-option:hover {
+      border-color: var(--primary-accents);
+      background-color: var(--secondary-color);
+}
+
+.address-label {
+      font-size: 14px;
+      font-weight: 600;
+}

@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
+import Icon from '../Icon/Icon.jsx';
 import { Link } from "react-router-dom";
 import { useCart } from "../../Context/CartContext.jsx";
 import { useFavorites } from "../../Context/FavoriteContext.jsx";
+import { useAuth } from "../../Context/AuthContext.jsx";
 
 const MoonIcon = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" {...props}>
@@ -29,16 +31,27 @@ const ProfileIcon = (props) => (
 );
 
 import Logo from '../../Assets/Logo.svg';
+import ArrowRightIcon from '../../Assets/Icons/ProfileHover/arrow-right.svg';
+import ChevronRightIcon from '../../Assets/Icons/ProfileHover/chevron-right.svg';
+import PackageIcon from '../../Assets/Icons/ProfileHover/package.svg';
+import MessageCircleIcon from '../../Assets/Icons/ProfileHover/message-circle.svg';
+
+const PROFILE_LINKS = [
+  { to: '/profile#orders', icon: PackageIcon, label: 'Track your order' },
+  { to: '/contact', icon: MessageCircleIcon, label: 'Help & contact' },
+];
 import styles from './Navbar.module.css';
 
 const Navbar = () => {
   const { cartItems, removeFromCart, subtotal, totalItems } = useCart();
   const { favoriteItems, removeFromFavorites } = useFavorites();
+  const { user, openAuth, signOut } = useAuth();
   const totalFavorites = favoriteItems.length;
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  // the theme attribute is set by the inline script in index.html before the first paint
+  const [isDark, setIsDark] = useState(() => document.documentElement.getAttribute('theme') === 'dark');
   
   const [isBagOpen, setIsBagOpen] = useState(false);
   const bagTimeoutRef = useRef(null);
@@ -46,14 +59,8 @@ const Navbar = () => {
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
   const favTimeoutRef = useRef(null);
 
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-    
-    setIsDark(initialDark);
-    document.documentElement.setAttribute('theme', initialDark ? 'dark' : 'light');
-  }, []);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const profileTimeoutRef = useRef(null);
 
   const toggleDarkTheme = () => {
     const newDarkState = !isDark;
@@ -93,6 +100,22 @@ const Navbar = () => {
     favTimeoutRef.current = setTimeout(() => {
       setIsFavoritesOpen(false);
     }, 200);
+  };
+
+  const handleProfileMouseEnter = () => {
+    if (profileTimeoutRef.current) clearTimeout(profileTimeoutRef.current);
+    setIsProfileOpen(true);
+  };
+
+  const handleProfileMouseLeave = () => {
+    profileTimeoutRef.current = setTimeout(() => {
+      setIsProfileOpen(false);
+    }, 200);
+  };
+
+  const closeProfile = () => {
+    setIsProfileOpen(false);
+    setIsMenuOpen(false);
   };
 
   return (
@@ -169,18 +192,6 @@ const Navbar = () => {
                     ))
                   )}
                 </div>
-
-                {favoriteItems.length > 0 && (
-                  <div className={styles['bag-footer']}>
-                    <Link to="/shop" className={styles['checkout-btn']} onClick={() => setIsFavoritesOpen(false)} style={{ textDecoration: 'none' }}>
-                      View all favorites 
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                      </svg>
-                    </Link>
-                  </div>
-                )}
               </div>
             )}
           </div>
@@ -248,16 +259,12 @@ const Navbar = () => {
                     </div>
                     <p className={styles['shipping-note']}>Shipping calculated at checkout.</p>
 
-                    <button className={styles['checkout-btn']}>
+                    <Link to="/checkout" className={styles['checkout-btn']} onClick={() => { setIsBagOpen(false); setIsMenuOpen(false); }}>
                       Checkout 
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
                       </svg>
-                    </button>
-
-                    <Link to="/shop" className={styles['view-bag-link']} onClick={() => setIsBagOpen(false)}>
-                      View shopping bag
                     </Link>
                   </div>
                 )}
@@ -265,9 +272,66 @@ const Navbar = () => {
             )}
           </div>
 
-          <button className={styles['action-button']} aria-label="Profile" onClick={() => setIsMenuOpen(false)}> 
-            <ProfileIcon style={{color: 'var(--primary-accents)'}} /> 
-          </button>
+          {/* PROFILE DROPDOWN */}
+          <div 
+            className={styles['bag-container']}
+            onMouseEnter={handleProfileMouseEnter}
+            onMouseLeave={handleProfileMouseLeave}
+          >
+            <button 
+              className={styles['action-button']} 
+              aria-label="Profile" 
+              onClick={() => setIsProfileOpen(!isProfileOpen)}
+            > 
+              <ProfileIcon style={{color: 'var(--primary-accents)'}} /> 
+            </button>
+
+            {isProfileOpen && (
+              <div className={`${styles['bag-dropdown']} ${styles['profile-dropdown']}`}>
+                {user ? (
+                  <>
+                    <div className={styles['profile-welcome']}>
+                      <h3 className={styles['bag-title']}>Hi, {user.firstName}</h3>
+                      <p className={styles['profile-text']}>Signed in as {user.email}</p>
+                    </div>
+                    <div className={styles['profile-actions']}>
+                      <Link to="/profile" className={styles['checkout-btn']} onClick={closeProfile}>
+                        My account
+                        <Icon src={ArrowRightIcon} size={18} />
+                      </Link>
+                      <button className={styles['outline-btn']} onClick={() => { signOut(); closeProfile(); }}>Sign out</button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className={styles['profile-welcome']}>
+                      <h3 className={styles['bag-title']}>Welcome back</h3>
+                      <p className={styles['profile-text']}>Sign in for a smoother checkout and keep track of your next favorite pair.</p>
+                    </div>
+                    <div className={styles['profile-actions']}>
+                      <button className={styles['checkout-btn']} onClick={() => { openAuth('signin'); closeProfile(); }}>
+                        Sign in
+                        <Icon src={ArrowRightIcon} size={18} />
+                      </button>
+                      <button className={styles['outline-btn']} onClick={() => { openAuth('register'); closeProfile(); }}>Create an account</button>
+                    </div>
+                  </>
+                )}
+
+                <ul className={styles['profile-links']}>
+                  {PROFILE_LINKS.map((link) => (
+                    <li key={link.label}>
+                      <Link to={link.to} className={styles['profile-link']} onClick={closeProfile}>
+                        <Icon src={link.icon} size={20} />
+                        <span className={styles['profile-link-label']}>{link.label}</span>
+                        <Icon src={ChevronRightIcon} size={16} className={styles['profile-link-chevron']} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </section>
       </div>
       

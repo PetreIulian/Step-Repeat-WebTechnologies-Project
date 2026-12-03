@@ -1,9 +1,10 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext } from 'react';
+import { useStoredState, describeVariant } from './storedState.js';
 
 const FavoriteContext = createContext();
 
 export const FavoriteProvider = ({ children }) => {
-  const [favoriteItems, setFavoriteItems] = useState([]);
+  const [favoriteItems, setFavoriteItems] = useStoredState('favorites', []);
 
   const addToFavorites = (item) => {
     setFavoriteItems((prevItems) => {
@@ -11,7 +12,7 @@ export const FavoriteProvider = ({ children }) => {
       if (exists) {
         return prevItems.filter((i) => i.id !== item.id);
       } else {
-        return [...prevItems, { ...item, name: item.name ?? item.title }];
+        return [...prevItems, { ...item, name: item.name ?? item.title, variant: describeVariant(item) }];
       }
     });
   };

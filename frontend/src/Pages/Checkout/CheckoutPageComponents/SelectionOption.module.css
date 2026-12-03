@@ -1,0 +1,60 @@
+.selection-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 74px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.selection-option.selected {
+      background-color: var(--accent-tint);
+      border: 1.5px solid var(--primary-accents);
+      color: #2C2B30;
+      /* light card in both themes: keep the light-theme grey */
+      --muted: #727472;
+}
+
+/* visually hidden, still focusable and announced */
+.native-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+}
+
+.native-input:focus-visible ~ .option-details {
+      outline: 2px solid var(--primary-accents);
+      outline-offset: 2px;
+}
+
+.radio-empty {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      border: 1.4px solid var(--muted);
+      border-radius: 50px;
+}
+
+.option-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+}
+
+.option-title,
+.option-price {
+      font-size: 14px;
+      font-weight: 600;
+}
+
+.option-text {
+      font-size: 12px;
+      color: var(--muted);
+}

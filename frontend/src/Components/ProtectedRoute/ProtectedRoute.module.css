@@ -1,0 +1,12 @@
+.gate {
+      min-height: 70vh;
+      padding-top: 180px;
+      font-family: var(--font-paragraph);
+}
+
+.title {
+      font-family: var(--font-title);
+      font-weight: 400;
+      font-size: 32px;
+      color: var(--primary);
+}

@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 import Home from './Pages/Home/Home.jsx'
 import About from './Pages/About/About.jsx'
 import Contact from './Pages/Contact/Contact.jsx'
@@ -7,10 +8,24 @@ import FAQ from './Pages/FAQ/FAQ.jsx'
 import Navbar from './Components/Navbar/Navbar.jsx'
 import ProductDetailPage from './Pages/ProductDetails/ProductDetails.jsx'
 import PageNotFound from './Pages/PageNotFound/PageNotFound.jsx'
+import Checkout from './Pages/Checkout/Checkout.jsx'
+import Profile from './Pages/Profile/Profile.jsx'
+import ProtectedRoute from './Components/ProtectedRoute/ProtectedRoute.jsx'
 import { CartProvider } from './Context/CartContext';
 import { FavoriteProvider } from './Context/FavoriteContext';
+import { AuthProvider } from './Context/AuthContext.jsx';
+import AuthModal from './Components/AuthModal/AuthModal.jsx';
 
 const AppContent = () => {
+  const { pathname, hash } = useLocation();
+
+  // a new page starts at the top, or at its #section when the link has one
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
@@ -19,6 +34,10 @@ const AppContent = () => {
       <Route path="/shop" element={<Shop />} />
       <Route path="/faq" element={<FAQ />} />
       <Route path="/products/:id" element={<ProductDetailPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/profile" element={<Profile />} />
+      </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   )
@@ -27,6 +46,7 @@ const AppContent = () => {
 function App() {
   return (
 
+ <AuthProvider>
     <CartProvider>
       <FavoriteProvider>
         <Router>
@@ -37,9 +57,11 @@ function App() {
               <AppContent />
             </div>
           </div>
+          <AuthModal />
         </Router>
       </FavoriteProvider> 
     </CartProvider>   
+ </AuthProvider>
   )
 }
 

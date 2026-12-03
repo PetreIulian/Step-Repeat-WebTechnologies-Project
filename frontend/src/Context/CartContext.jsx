@@ -1,10 +1,10 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext } from "react";
+import { useStoredState, describeVariant } from "./storedState.js";
 
 const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState([
-  ]);
+  const [cartItems, setCartItems] = useStoredState("cart", []);
 
   const addToCart = (product) => {
     setCartItems((prevItems) => {
@@ -14,7 +14,7 @@ export const CartProvider = ({ children }) => {
           item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
-      return [...prevItems, { ...product, name: product.name ?? product.title, quantity: 1 }];
+      return [...prevItems, { ...product, name: product.name ?? product.title, variant: describeVariant(product), quantity: 1 }];
     });
   };
 
@@ -22,11 +22,13 @@ export const CartProvider = ({ children }) => {
     setCartItems((prevItems) => prevItems.filter((item) => item.id !== id));
   };
 
+  const clearCart = () => setCartItems([]);
+
   const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const totalItems = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, subtotal, totalItems }}>
+    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, clearCart, subtotal, totalItems }}>
       {children}
     </CartContext.Provider>
   );

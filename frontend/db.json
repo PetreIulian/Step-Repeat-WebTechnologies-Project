@@ -231,5 +231,141 @@
       "answer": "Reach us by email at contact@stepandrepeat.com or call +40 766 542 882. You can also use the contact form below and we will get back to you as soon as possible."
     }
   ],
-  "reviews": []
+  "reviews": [],
+  "users": [
+    {
+      "id": 1,
+      "firstName": "Alex",
+      "lastName": "Morgan",
+      "email": "alex.morgan@example.com",
+      "phone": "+40 712 345 678",
+      "memberSince": "2026-03-02T10:00:00.000Z",
+      "newsletter": false,
+      "salt": "5f0c1d2e-demo-salt",
+      "passwordHash": "b03bc545d34b01de75370a2158bf4bc62e0449be40f94ecafc3c3381624d69cb"
+    }
+  ],
+  "addresses": [
+    {
+      "id": 1,
+      "userId": 1,
+      "label": "Home",
+      "street": "Strada Polonă 24",
+      "details": "apartment 8, floor 2",
+      "city": "Bucharest",
+      "postalCode": "010493",
+      "country": "Romania",
+      "phone": "+40 712 345 678",
+      "isDefault": true
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "label": "Office",
+      "street": "Bulevardul Dacia 99",
+      "details": "floor 1",
+      "city": "Bucharest",
+      "postalCode": "020055",
+      "country": "Romania",
+      "phone": "+40 712 345 678",
+      "isDefault": false
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "userId": 1,
+      "number": "SR-2026-0317",
+      "date": "2026-03-17T12:00:00.000Z",
+      "status": "Delivered",
+      "items": [
+        {
+          "name": "Nike Air Force 1 ’07",
+          "variant": "White / White · EU 42",
+          "price": 599,
+          "image": "/images/order-air-force.png",
+          "quantity": 2
+        }
+      ],
+      "delivery": {
+        "title": "Express delivery",
+        "price": 35
+      },
+      "payment": "Card ending in 4242",
+      "address": "Strada Polonă 24, apartment 8, floor 2, Bucharest, 010493, Romania"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "number": "SR-2026-0412",
+      "date": "2026-06-18T12:00:00.000Z",
+      "status": "Delivered",
+      "items": [
+        {
+          "name": "New Balance 530",
+          "variant": "White / Silver · EU 39",
+          "price": 649,
+          "image": "/images/order-new-balance.png",
+          "quantity": 1
+        }
+      ],
+      "delivery": {
+        "title": "Standard delivery",
+        "price": 20
+      },
+      "payment": "Cash on delivery",
+      "address": "Bulevardul Dacia 99, floor 1, Bucharest, 020055, Romania"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "number": "SR-2026-0826",
+      "date": "2026-09-12T12:00:00.000Z",
+      "status": "Delivered",
+      "items": [
+        {
+          "name": "Nike Air Force 1 ’07",
+          "variant": "White / White · EU 42",
+          "price": 599,
+          "image": "/images/order-air-force.png",
+          "quantity": 1
+        }
+      ],
+      "delivery": {
+        "title": "Standard delivery",
+        "price": 20
+      },
+      "payment": "Card ending in 4242",
+      "address": "Strada Polonă 24, apartment 8, floor 2, Bucharest, 010493, Romania"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "number": "SR-2026-1048",
+      "date": "2026-10-20T12:00:00.000Z",
+      "status": "In transit",
+      "items": [
+        {
+          "name": "Nike Air Force 1 ’07",
+          "variant": "White / White · EU 42",
+          "price": 599,
+          "image": "/images/order-air-force.png",
+          "quantity": 1
+        },
+        {
+          "name": "New Balance 530",
+          "variant": "White / Silver · EU 39",
+          "price": 649,
+          "image": "/images/order-new-balance.png",
+          "quantity": 1
+        }
+      ],
+      "delivery": {
+        "title": "Standard delivery",
+        "price": 20
+      },
+      "payment": "Card ending in 4242",
+      "address": "Strada Polonă 24, apartment 8, floor 2, Bucharest, 010493, Romania"
+    }
+  ]
 }

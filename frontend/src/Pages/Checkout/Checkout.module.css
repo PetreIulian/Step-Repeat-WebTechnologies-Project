@@ -1,0 +1,53 @@
+.checkout-page {
+      max-width: 1440px;
+      margin: 0 auto;
+      /* 138px clears the fixed navbar, as in the Figma frame */
+      padding: 186px 95px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      font-family: var(--font-paragraph);
+      color: var(--primary);
+      animation: fadeInPage 0.4s ease-out;
+}
+
+@keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+}
+
+.columns {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+}
+
+.form-column {
+      width: 778px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+}
+
+/* --- Media Queries --- */
+@media (max-width: 1200px) {
+      .checkout-page {
+            padding: 160px 32px 72px;
+      }
+
+      .columns {
+            flex-direction: column;
+            align-items: stretch;
+      }
+
+      .form-column {
+            width: 100%;
+      }
+}
+
+@media (max-width: 768px) {
+      .checkout-page {
+            padding: 140px 16px 56px;
+      }
+}

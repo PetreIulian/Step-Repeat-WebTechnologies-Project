@@ -1,0 +1,82 @@
+.modal {
+      width: calc(100% - 32px);
+      max-height: calc(100dvh - 48px);
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background-color: var(--background);
+      color: var(--primary);
+      font-family: var(--font-paragraph);
+      box-shadow: 0 16px 40px -8px rgba(31, 37, 36, 0.2);
+}
+
+.modal[open] {
+      animation: modalIn 0.25s ease-out;
+}
+
+.modal::backdrop {
+      background-color: rgba(31, 37, 36, 0.45);
+}
+
+@keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+}
+
+.small {
+      max-width: 440px;
+}
+
+.medium {
+      max-width: 560px;
+}
+
+.large {
+      max-width: 760px;
+}
+
+.content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 32px;
+}
+
+.header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+}
+
+.title {
+      font-family: var(--font-title);
+      font-weight: 400;
+      font-size: 26px;
+}
+
+.close-button {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      background: none;
+      color: var(--primary);
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+}
+
+.close-button:hover {
+      border-color: var(--primary-accents);
+}
+
+@media (max-width: 768px) {
+      .content {
+            padding: 20px;
+      }
+}

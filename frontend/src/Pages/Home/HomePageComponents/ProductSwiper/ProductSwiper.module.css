@@ -16,7 +16,7 @@
 .swiperHeading {
   font-size: 2.5rem;
   font-weight: 800;
-  color: 1F2524;
+  color: var(--black);
 }
 
 .exploreButton {
@@ -25,19 +25,19 @@
   gap: 8px;
   padding: 10px 24px;
   background-color: transparent;
-  border: 2px solid #1F2524;
+  border: 2px solid var(--black);
   border-radius: 30px;
   font-family: var(--font-main);
   font-size: 1rem;
   font-weight: 600;
-  color: #1F2524;
+  color: var(--black);
   cursor: pointer;
   transition: all 0.2s ease-in-out;
 }
 
 .exploreButton:hover {
-  background-color: #1F2524;
-  color: #fff;
+  background-color: var(--black);
+  color: var(--secondary-color);
 }
 
 .swiperContainerWrapper {
@@ -52,7 +52,7 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  color: 1F2524;
+  color: var(--black);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,7 +98,7 @@
 .productInfo h3 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #1F2524;
+  color: var(--black);
   margin: 0;
 }
 
@@ -150,7 +150,7 @@
 .price {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #1F2524;
+  color: var(--black);
 }
 
 .addToCartBtn {

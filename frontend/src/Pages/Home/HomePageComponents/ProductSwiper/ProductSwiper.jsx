@@ -164,7 +164,7 @@ const ProductSwiper = () => {
                   </Link>
 
                   <div className={styles.cardFooter}>
-                    <span className={styles.price}>{product.price}RON</span>
+                    <span className={styles.price}>{product.price} RON</span>
                     <button
                       className={styles.addToCartBtn}
                       onClick={() => addToCart(product)}
