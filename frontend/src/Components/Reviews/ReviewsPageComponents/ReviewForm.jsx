@@ -1,9 +1,13 @@
 import { useState } from "react";
 import styles from "./ReviewForm.module.css";
 
-export default function ReviewForm({ onAdd }) {
-  const [title, setTitle] = useState("");
-  const [text, setText] = useState("");
+const EMPTY = { title: "", text: "", recommended: false };
+
+// Folosit și la adăugare, și la editare (în cardul recenziei).
+export default function ReviewForm({ initial = EMPTY, onSubmit, submitLabel = "Add review", resetAfterSave = true, showStatus = false }) {
+  const [title, setTitle] = useState(initial.title);
+  const [text, setText] = useState(initial.text);
+  const [recommended, setRecommended] = useState(initial.recommended);
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
 
@@ -20,9 +24,12 @@ export default function ReviewForm({ onAdd }) {
 
     setSending(true);
     try {
-      await onAdd({ title: title.trim(), text: text.trim(), recommended: false });
-      setTitle("");
-      setText("");
+      await onSubmit({ title: title.trim(), text: text.trim(), recommended });
+      if (resetAfterSave) {
+        setTitle(EMPTY.title);
+        setText(EMPTY.text);
+        setRecommended(EMPTY.recommended);
+      }
     } catch (err) {
       setError(`Could not save review: ${err.message}`);
     } finally {
@@ -46,9 +53,20 @@ export default function ReviewForm({ onAdd }) {
         onChange={(e) => setText(e.target.value)}
         data-testid="form-text"
       />
+      {showStatus && (
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={recommended}
+            onChange={(e) => setRecommended(e.target.checked)}
+            data-testid="form-recommended"
+          />
+          Recommended
+        </label>
+      )}
       {error && <p className={styles.error} data-testid="form-error">{error}</p>}
       <button className={styles.button} type="submit" disabled={sending} data-testid="form-submit">
-        {sending ? "Sending..." : "Add review"}
+        {sending ? "Sending..." : submitLabel}
       </button>
     </form>
   );

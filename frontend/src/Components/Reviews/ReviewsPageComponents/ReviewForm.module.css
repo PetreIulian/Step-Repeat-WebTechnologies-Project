@@ -32,3 +32,10 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Etapa 10: bifa „Recommended”, pe o singură linie */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

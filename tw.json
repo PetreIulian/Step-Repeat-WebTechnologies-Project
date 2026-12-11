@@ -3,6 +3,10 @@
   "apiUrl": "http://localhost:3001",
   "listRoute": "/products/:id",
   "detailRoute": "/products/:id",
+  "title": "title",
+  "done": "recommended",
+  "sample": { "text": "Very comfortable shoes", "productId": 1 },
+  "categories": "categories",
   "fields": {
     "title": "string",
     "text": "string",

@@ -16,11 +16,17 @@ Sample data used across all stages:
 3. Sandale de vara, active, vara
 
 ## How to run
-Open `index.html` in a browser. No build step, no server.
+    cp .env.example .env && docker compose up -d  # MariaDB, port from .env
+    cp backend/.env.example backend/.env         # same DB_* values as .env
+    cd backend && npm install && npm run dev    # terminal 1, port 3001
+    cd frontend && npm install && npm run dev   # terminal 2, port 5173
+
+The stage 1 mockup still opens directly from `index.html`.
 
 ## AI usage
 | Tool    | Used for                                                   |
 | ---     | ---                                                        |
+| Claude Code | Stage 9: Express backend, validation, tests             |
 | Gemini  | Modern UI/UX design ideas and responsive CSS layout fixing.|
 
 ## Status
@@ -32,7 +38,9 @@ Open `index.html` in a browser. No build step, no server.
 - [x] Stage 6: loading data from a mock API
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
-- [ ] Stage 9: own backend with Express
+- [x] Stage 9: own backend with Express
+- [x] Stage 10: MariaDB and full CRUD
+- [ ] Stage 11: authentication with JWT
 
 ## Stage 2: data logic
 Plain JavaScript, no DOM. `adidasi.js` holds the array and the functions
@@ -73,4 +81,43 @@ in the list.
 ## Stage 8: routing and detail page
 Three pages behind React Router: the list, a detail page at `/tasks/:id`,
 and an about page, plus a 404 page. Component styles moved to CSS Modules.
+
+## Stage 9: own backend
+json-server is gone. The API is an Express server in `backend/`, with REST
+routes, server side validation and CORS. Data is still kept in memory and
+resets on restart. Resources: `/products`, `/swiper`, `/questions`,
+`/reviews`, `/users`, `/addresses`, `/orders`.
+
+Check the routes with curl (id 1 is the first review after a restart):
+
+    curl -s -w ' -> %{http_code}\n' http://localhost:3001/reviews
+    curl -s -w ' -> %{http_code}\n' -X POST http://localhost:3001/reviews -H "Content-Type: application/json" -d '{"title":"From curl","productId":1}'
+    curl -s -w ' -> %{http_code}\n' http://localhost:3001/reviews/1
+    curl -s -w ' -> %{http_code}\n' -X PATCH http://localhost:3001/reviews/1 -H "Content-Type: application/json" -d '{"recommended":true}'
+    curl -s -w ' -> %{http_code}\n' -X POST http://localhost:3001/reviews -H "Content-Type: application/json" -d '{"title":""}'
+    curl -s -w ' -> %{http_code}\n' -X DELETE http://localhost:3001/reviews/1
+    curl -s -w ' -> %{http_code}\n' http://localhost:3001/reviews/999
+
+The same checks run automatically with `npm test` in `backend/`.
+
+## Stage 10: MariaDB and full CRUD
+MariaDB runs in Docker. Data lives in tables with primary and foreign keys
+(`database/schema.sql`), so it survives a server or container restart.
+Every query is parameterized (`?`), and the column names come from the
+validation schema, never from the client. `GET /products` and `GET /reviews`
+use a `LEFT JOIN` to bring the category name (`categories` table), and
+`GET /categories` lists them. Reviews can now also be edited on the product
+page (Edit, then Save / Cancel / Delete), so CRUD is complete.
+
+    cp .env.example .env
+    docker compose up -d
+    cd backend && npm run dev
+
+Reset to the test data (deletes everything added since):
+
+    docker compose down -v
+    docker compose up -d
+
+`npm test` in `backend/` checks the API against the running database,
+including an SQL injection attempt and an invalid foreign key.
 

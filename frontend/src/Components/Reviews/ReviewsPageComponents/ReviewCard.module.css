@@ -23,3 +23,13 @@
   color: var(--primary);
   cursor: pointer;
 }
+
+/* Etapa 10: categoria produsului, adusă prin JOIN */
+.category {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  border: 1px solid var(--grey);
+  border-radius: 999px;
+}

@@ -4,7 +4,6 @@ import { useAuth } from "../../Context/AuthContext.jsx";
 import shared from "../../Styles/Shared.module.css";
 import styles from "./ProtectedRoute.module.css";
 
-// Pages behind it need a signed-in user; otherwise it asks to sign in, on the same URL.
 const ProtectedRoute = () => {
   const { user, isLoading, openAuth } = useAuth();
 

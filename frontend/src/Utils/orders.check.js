@@ -1,4 +1,3 @@
-// Self-check for orders.js — run with: node src/Utils/orders.check.js
 import assert from "node:assert/strict";
 import { buildOrder, orderTotal, formatRon } from "./orders.js";
 

@@ -16,11 +16,10 @@ const writeSession = (id) => {
     if (id) localStorage.setItem(SESSION_KEY, id);
     else localStorage.removeItem(SESSION_KEY);
   } catch {
-    // storage blocked (private mode): the session just lasts until reload
   }
 };
 
-// SHA-256 of salt + password, so db.json never holds a password in plain text
+
 const hashPassword = async (password, salt) => {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + password));
   return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
@@ -89,7 +88,6 @@ export const AuthProvider = ({ children }) => {
     setUser(await updateUser(user.id, { salt, passwordHash: await hashPassword(newPassword, salt) }));
   };
 
-  // json-server has no cascade delete, so the user's addresses and orders go first
   const deleteAccount = async () => {
     const [addresses, orders] = await Promise.all([fetchAddresses(user.id), fetchOrders(user.id)]);
     await Promise.all([...addresses.map((address) => deleteAddress(address.id)), ...orders.map((order) => deleteOrder(order.id))]);
