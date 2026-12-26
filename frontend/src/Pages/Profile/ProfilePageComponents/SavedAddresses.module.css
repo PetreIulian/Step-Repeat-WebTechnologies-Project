@@ -1,6 +1,5 @@
 .addresses {
       display: grid;
-      /* two cards per row on desktop, one on narrow screens */
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
 }
@@ -19,7 +18,6 @@
       background-color: var(--accent-tint);
       border-color: var(--primary-accents);
       color: #2C2B30;
-      /* light card in both themes: keep the light-theme grey */
       --muted: #727472;
 }
 

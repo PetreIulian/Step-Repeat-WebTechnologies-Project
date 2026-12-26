@@ -9,11 +9,10 @@ import styles from "./ShippingAddress.module.css";
 
 const ShippingAddress = ({ user }) => {
   const [addresses, setAddresses] = useState([]);
-  const [selected, setSelected] = useState(null); // the saved address the fields start from
+  const [selected, setSelected] = useState(null);
   const [isPicking, setIsPicking] = useState(false);
   const [saveAddress, setSaveAddress] = useState(true);
 
-  // starts from the default saved address, if the user has one
   useEffect(() => {
     fetchAddresses(user.id)
       .then((list) => {
@@ -24,7 +23,7 @@ const ShippingAddress = ({ user }) => {
           setSaveAddress(false);
         }
       })
-      .catch(() => {}); // without saved addresses the form simply starts empty
+      .catch(() => {});
   }, [user.id]);
 
   const pick = (address) => {
@@ -41,7 +40,6 @@ const ShippingAddress = ({ user }) => {
         <button type="button" className={shared['text-button']} onClick={() => setIsPicking(true)}>Use a saved address</button>
       )}
     >
-      {/* key: the fields restart from the picked address */}
       <React.Fragment key={selected?.id ?? "new"}>
         <div className={shared.row}>
           <FormField label="First name *" name="firstName" autoComplete="given-name" defaultValue={user.firstName} placeholder="Alex" required />

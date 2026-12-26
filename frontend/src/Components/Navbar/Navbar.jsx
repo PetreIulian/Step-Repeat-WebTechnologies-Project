@@ -50,7 +50,6 @@ const Navbar = () => {
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // the theme attribute is set by the inline script in index.html before the first paint
   const [isDark, setIsDark] = useState(() => document.documentElement.getAttribute('theme') === 'dark');
   
   const [isBagOpen, setIsBagOpen] = useState(false);
@@ -139,7 +138,6 @@ const Navbar = () => {
             <MoonIcon style={{color: 'var(--primary-accents)'}} /> 
           </button>
           
-          {/* FAVORITES DROPDOWN */}
           <div 
             className={styles['bag-container']}
             onMouseEnter={handleFavMouseEnter}
@@ -196,7 +194,6 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* SHOPPING BAG DROPDOWN */}
           <div 
             className={styles['bag-container']}
             onMouseEnter={handleBagMouseEnter}
@@ -272,7 +269,6 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* PROFILE DROPDOWN */}
           <div 
             className={styles['bag-container']}
             onMouseEnter={handleProfileMouseEnter}

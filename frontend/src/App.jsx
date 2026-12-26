@@ -19,7 +19,6 @@ import AuthModal from './Components/AuthModal/AuthModal.jsx';
 const AppContent = () => {
   const { pathname, hash } = useLocation();
 
-  // a new page starts at the top, or at its #section when the link has one
   useEffect(() => {
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView();

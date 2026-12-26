@@ -21,7 +21,6 @@
       font-weight: 600;
 }
 
-/* visually hidden, still focusable and announced */
 .native-input {
       position: absolute;
       width: 1px;

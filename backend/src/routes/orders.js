@@ -4,7 +4,6 @@ import { orderSchema, parseId, valideaza } from "../validation.js";
 
 const router = Router();
 
-// O comandă stă în două tabele: orders și order_items. Aici se recompune forma din frontend.
 async function withItems(orders) {
   if (orders.length === 0) return [];
   const [items] = await pool.query(
@@ -35,7 +34,6 @@ async function loadOrder(req, res) {
   return order;
 }
 
-// GET /orders?userId=1
 router.get("/", async (req, res) => {
   const [rows] = req.query.userId === undefined
     ? await pool.query("SELECT * FROM orders ORDER BY id")
@@ -48,7 +46,6 @@ router.get("/:id", async (req, res) => {
   if (order) res.json(order);
 });
 
-// POST /orders: comanda și produsele ei se salvează împreună, într-o tranzacție
 router.post("/", async (req, res) => {
   const { erori, date: o } = valideaza(orderSchema, req.body ?? {});
   if (o.date !== undefined && Number.isNaN(Date.parse(o.date))) erori.push("date nu este o dată validă");
@@ -64,7 +61,6 @@ router.post("/", async (req, res) => {
         o.contact?.name ?? null, o.contact?.email ?? null, o.contact?.phone ?? null]
     );
     for (const item of o.items) {
-      // produsele din swiper nu sunt în tabela products, deci productId rămâne NULL pentru ele
       await conn.query(
         `INSERT INTO order_items (orderId, productId, name, variant, price, quantity, image)
          VALUES (?, (SELECT id FROM products WHERE id = ?), ?, ?, ?, ?, ?)`,
@@ -81,7 +77,6 @@ router.post("/", async (req, res) => {
   }
 });
 
-// order_items se șterg singure (ON DELETE CASCADE)
 router.delete("/:id", async (req, res) => {
   const order = await loadOrder(req, res);
   if (!order) return;

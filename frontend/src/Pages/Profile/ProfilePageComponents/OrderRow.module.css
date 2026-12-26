@@ -102,7 +102,6 @@
             white-space: nowrap;
       }
 
-      /* photos + name on the first row, total + action on the second */
       .order-content {
             display: grid;
             grid-template-columns: auto 1fr;

@@ -10,7 +10,6 @@ import { saveAddress, removeAddress, setDefaultAddress } from "../addressBook.js
 import shared from "../../../Styles/Shared.module.css";
 import styles from "./SavedAddresses.module.css";
 
-// Saves only the addresses whose default flag changed between two versions of the list.
 const syncDefaults = (before, after) => Promise.all(
   after
     .filter((address) => before.find((old) => old.id === address.id)?.isDefault !== address.isDefault)
@@ -19,9 +18,9 @@ const syncDefaults = (before, after) => Promise.all(
 
 const SavedAddresses = ({ user }) => {
   const [addresses, setAddresses] = useState([]);
-  const [status, setStatus] = useState("loading"); // "loading" | "ready" | "error"
+  const [status, setStatus] = useState("loading");
   const [error, setError] = useState("");
-  const [editing, setEditing] = useState(undefined); // undefined: closed, null: new address, object: that address
+  const [editing, setEditing] = useState(undefined);
   const [removing, setRemoving] = useState(null);
   const secondaryButton = `${shared['text-button']} ${shared.regular}`;
 
@@ -34,7 +33,6 @@ const SavedAddresses = ({ user }) => {
       .catch(() => setStatus("error"));
   }, [user.id]);
 
-  // Runs one change against the API, then shows the resulting list.
   const run = async (change) => {
     setError("");
     try {

@@ -42,7 +42,6 @@
 }
 
 .stage-marker.completed {
-      /* dark box with a light check, inverted in dark mode */
       background-color: var(--black);
       border-color: var(--black);
       color: var(--background);

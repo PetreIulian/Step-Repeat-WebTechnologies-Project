@@ -1,7 +1,6 @@
 .checkout-page {
       max-width: 1440px;
       margin: 0 auto;
-      /* 138px clears the fixed navbar, as in the Figma frame */
       padding: 186px 95px 96px;
       display: flex;
       flex-direction: column;
@@ -30,7 +29,6 @@
       gap: 24px;
 }
 
-/* --- Media Queries --- */
 @media (max-width: 1200px) {
       .checkout-page {
             padding: 160px 32px 72px;

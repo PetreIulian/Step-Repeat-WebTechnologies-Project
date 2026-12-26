@@ -11,7 +11,7 @@ const price = { type: "number", required: true };
 
 export const productSchema = {
   title: requiredText(),
-  categoryId: { type: "id" }, // numele categoriei vine din tabela categories, prin JOIN
+  categoryId: { type: "id" },
   brand: { type: "string", values: BRANDS, required: true },
   size: { type: "string", values: SIZES, required: true },
   price,

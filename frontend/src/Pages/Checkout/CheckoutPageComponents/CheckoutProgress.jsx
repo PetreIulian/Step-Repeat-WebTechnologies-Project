@@ -5,7 +5,6 @@ import styles from "./CheckoutProgress.module.css";
 
 const STAGES = ["Shopping bag", "Details & payment", "Confirmation"];
 
-// `step` is the current stage, counted from 1
 const CheckoutProgress = ({ step }) => (
   <ol className={styles.progress}>
     {STAGES.map((stage, index) => {

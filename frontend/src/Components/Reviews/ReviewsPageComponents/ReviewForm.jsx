@@ -3,7 +3,6 @@ import styles from "./ReviewForm.module.css";
 
 const EMPTY = { title: "", text: "", recommended: false };
 
-// Folosit și la adăugare, și la editare (în cardul recenziei).
 export default function ReviewForm({ initial = EMPTY, onSubmit, submitLabel = "Add review", resetAfterSave = true, showStatus = false }) {
   const [title, setTitle] = useState(initial.title);
   const [text, setText] = useState(initial.text);

@@ -27,7 +27,6 @@ export default function Reviews({ productId }) {
     setReviews((prev) => prev.map((r) => (r.id === saved.id ? saved : r)));
   }
 
-  // „Modifică” din CRUD
   async function handleSave(id, changes) {
     const saved = await updateReview(id, changes);
     setReviews((prev) => prev.map((r) => (r.id === saved.id ? saved : r)));
@@ -43,7 +42,6 @@ export default function Reviews({ productId }) {
   return (
     <section className={styles.page}>
       <h2>Reviews</h2>
-      {/* cât se editează o recenzie, formularul de adăugare dispare, ca să existe un singur formular */}
       {editingId === null && <ReviewForm onSubmit={handleAdd} />}
       {loading && <p data-testid="loading">Loading reviews...</p>}
       {error && <p data-testid="error">Error loading reviews: {error}</p>}

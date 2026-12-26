@@ -32,11 +32,9 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  // Cheie străină invalidă, de exemplu productId inexistent
   if (err.code === "ER_NO_REFERENCED_ROW_2") {
     return res.status(400).json({ error: "Elementul legat nu există" });
   }
-  // Valoare UNIQUE repetată, de exemplu un email deja folosit
   if (err.code === "ER_DUP_ENTRY") {
     return res.status(400).json({ error: "Valoarea există deja" });
   }

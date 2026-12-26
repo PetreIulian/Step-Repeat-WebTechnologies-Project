@@ -24,7 +24,6 @@
   cursor: pointer;
 }
 
-/* Etapa 10: categoria produsului, adusă prin JOIN */
 .category {
   display: inline-block;
   margin-top: 4px;

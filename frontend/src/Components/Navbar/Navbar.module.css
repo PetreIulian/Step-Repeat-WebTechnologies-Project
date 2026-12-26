@@ -353,7 +353,6 @@
       transform: translateY(-1px);
 }
 
-/* --- Media Queries --- */
 @media (max-width: 992px) {
       .navbar {
             width: calc(100% - 32px);
@@ -419,7 +418,6 @@
       }
 }
 
-/* --- Profile dropdown --- */
 .bag-dropdown.profile-dropdown {
       width: 364px;
       border: 1px solid #E8E8E7;
@@ -509,7 +507,6 @@
       color: var(--primary-accents);
 }
 
-/* In the mobile menu the dropdowns open under the menu, full width, instead of under their button */
 @media (max-width: 992px) {
       .nav-menu-wrapper.active {
             overflow: visible;
@@ -526,7 +523,6 @@
             right: 0;
             width: auto;
             padding: 20px;
-            /* the navbar is fixed, so the dropdown scrolls itself; ~480px is the open menu above it */
             max-height: max(240px, calc(100dvh - 480px));
             overflow-y: auto;
       }

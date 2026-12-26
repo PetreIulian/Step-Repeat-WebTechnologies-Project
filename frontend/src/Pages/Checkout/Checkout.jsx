@@ -27,7 +27,6 @@ const DELIVERY_OPTIONS = [
 
 const BREADCRUMB = [{ label: "Home", to: "/" }, { label: "Shopping bag" }, { label: "Checkout" }];
 
-// Saves the shipping address to the account unless the same one is already saved.
 const saveShippingAddress = async (fields, user) => {
   const saved = await fetchAddresses(user.id);
   const isKnown = saved.some((address) => address.street === fields.street && address.postalCode === fields.postalCode);

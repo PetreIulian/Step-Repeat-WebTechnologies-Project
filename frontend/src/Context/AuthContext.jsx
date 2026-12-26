@@ -30,7 +30,7 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(() => Boolean(readSession()));
-  const [authModal, setAuthModal] = useState(null); // "signin" | "register" | null
+  const [authModal, setAuthModal] = useState(null);
 
   useEffect(() => {
     const id = readSession();

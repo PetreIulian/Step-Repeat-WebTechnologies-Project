@@ -58,7 +58,7 @@ try {
   await fails(404, "GET", "/nope");
 
   const user = (await call("GET", "/users/1")).body;
-  await fails(400, "POST", "/users", user); // email UNIQUE
+  await fails(400, "POST", "/users", user);
   assert.equal((await call("PATCH", "/users/1", { email: user.email })).status, 200);
 
   const order = await call("POST", "/orders", {

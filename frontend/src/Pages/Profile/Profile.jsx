@@ -15,7 +15,6 @@ import styles from "./Profile.module.css";
 const BREADCRUMB = [{ label: "Home", to: "/" }, { label: "My account" }];
 
 const Profile = () => {
-  // ProtectedRoute only renders this page for a signed-in user
   const { user } = useAuth();
 
   return (

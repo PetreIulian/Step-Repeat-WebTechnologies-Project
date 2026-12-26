@@ -2,14 +2,10 @@ import { Router } from "express";
 import { pool } from "../db.js";
 import { parseId, valideaza } from "../validation.js";
 
-// Rute CRUD pe o tabelă MariaDB. Numele coloanelor vin din cheile schemei de validare,
-// niciodată din ce trimite clientul; valorile merg mereu separat, prin "?".
-// select: interogarea de citire (cu JOIN-uri), în care tabela principală are aliasul t.
 export function createCrudRouter({ table, schema, notFound, filterBy, select = `SELECT t.* FROM ${table} t`, insertDefaults = {} }) {
   const router = Router();
   const booleans = Object.keys(schema).filter((col) => schema[col].type === "boolean");
 
-  // MariaDB întoarce BOOLEAN ca 0 sau 1
   const mapRow = (row) => {
     for (const col of booleans) row[col] = Boolean(row[col]);
     return row;
@@ -20,7 +16,6 @@ export function createCrudRouter({ table, schema, notFound, filterBy, select = `
     return rows.length ? mapRow(rows[0]) : null;
   }
 
-  // Validează :id și încarcă elementul, sau răspunde cu 400 / 404
   async function loadItem(req, res) {
     const id = parseId(req.params.id);
     if (!id) {
@@ -66,7 +61,6 @@ export function createCrudRouter({ table, schema, notFound, filterBy, select = `
     res.status(201).json(await getItem(result.insertId));
   });
 
-  // PATCH /:id (modificare parțială)
   router.patch("/:id", async (req, res) => {
     const item = await loadItem(req, res);
     if (!item) return;

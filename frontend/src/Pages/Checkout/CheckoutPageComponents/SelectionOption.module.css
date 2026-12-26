@@ -15,11 +15,9 @@
       background-color: var(--accent-tint);
       border: 1.5px solid var(--primary-accents);
       color: #2C2B30;
-      /* light card in both themes: keep the light-theme grey */
       --muted: #727472;
 }
 
-/* visually hidden, still focusable and announced */
 .native-input {
       position: absolute;
       width: 1px;

@@ -8,7 +8,6 @@
       cursor: pointer;
 }
 
-/* visually hidden, still focusable and announced */
 .native-input {
       position: absolute;
       width: 1px;
@@ -30,7 +29,6 @@
 }
 
 .checkbox.checked {
-      /* dark box with a light check, inverted in dark mode */
       background-color: var(--black);
       border-color: var(--black);
       color: var(--background);

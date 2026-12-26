@@ -17,7 +17,7 @@ const OrderList = ({ orders, onOpen }) => orders.map((order, index) => (
 
 const MyOrders = ({ userId }) => {
   const [orders, setOrders] = useState([]);
-  const [status, setStatus] = useState("loading"); // "loading" | "ready" | "error"
+  const [status, setStatus] = useState("loading");
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [showAll, setShowAll] = useState(false);
 

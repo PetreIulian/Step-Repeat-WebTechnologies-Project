@@ -6,14 +6,12 @@ import shared from "../../../Styles/Shared.module.css";
 
 const LABELS = ["Home", "Office", "Other"];
 
-// The form itself, mounted fresh every time the popup opens so it starts from `address`.
 const AddressForm = ({ address, isOnlyAddress, onSave, onCancel }) => {
   const [isDefault, setIsDefault] = useState(address?.isDefault ?? isOnlyAddress);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const fields = Object.fromEntries(new FormData(e.currentTarget));
-    // a new address gets its id from the API
     onSave(address ? { ...fields, id: address.id, isDefault } : { ...fields, isDefault });
   };
 
@@ -39,7 +37,6 @@ const AddressForm = ({ address, isOnlyAddress, onSave, onCancel }) => {
   );
 };
 
-// `address` is null when adding a new one.
 const AddressFormModal = ({ open, address, isOnlyAddress, onSave, onClose }) => (
   <Modal open={open} onClose={onClose} title={address ? "Edit address" : "Add new address"}>
     <AddressForm address={address} isOnlyAddress={isOnlyAddress} onSave={onSave} onCancel={onClose} />

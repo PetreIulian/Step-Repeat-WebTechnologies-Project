@@ -13,7 +13,6 @@ const validate = ({ current, next, confirm }) => {
   return "";
 };
 
-// Mounted fresh every time the popup opens, so no password stays in memory after it closes.
 const ChangePasswordForm = ({ onClose }) => {
   const { changePassword } = useAuth();
   const [error, setError] = useState("");
