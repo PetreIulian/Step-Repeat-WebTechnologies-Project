@@ -25,13 +25,13 @@ const SavedAddresses = ({ user }) => {
   const secondaryButton = `${shared['text-button']} ${shared.regular}`;
 
   useEffect(() => {
-    fetchAddresses(user.id)
+    fetchAddresses()
       .then((list) => {
         setAddresses(list);
         setStatus("ready");
       })
       .catch(() => setStatus("error"));
-  }, [user.id]);
+  }, []);
 
   const run = async (change) => {
     setError("");
@@ -45,7 +45,7 @@ const SavedAddresses = ({ user }) => {
   const handleSave = (fields) => run(async () => {
     const saved = fields.id
       ? await updateAddress(fields.id, fields)
-      : await createAddress({ ...fields, userId: user.id });
+      : await createAddress(fields);
     const withSaved = fields.id ? addresses.map((address) => (address.id === saved.id ? saved : address)) : [...addresses, saved];
     const next = saveAddress(withSaved, saved);
     await syncDefaults(withSaved, next);

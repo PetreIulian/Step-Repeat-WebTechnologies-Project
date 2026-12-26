@@ -67,7 +67,7 @@ const ProductDetailPage = () => {
 
         <div className={styles.info}>
           <h2 data-testid="detail-title">{name}</h2>
-          <p>{product.colorCount ?? product.color}</p>
+          <p>{product.color}</p>
           <p className={styles.price}>{product.price} RON</p>
           {product.description && <p>{product.description}</p>}
 

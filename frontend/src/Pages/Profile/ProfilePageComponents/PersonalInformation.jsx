@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import SectionCard from "../../../Components/SectionCard/SectionCard.jsx";
 import FormField from "../../../Components/FormField/FormField.jsx";
 import { useAuth } from "../../../Context/AuthContext.jsx";
-import { fetchUsersByEmail } from "../../../Api/api.js";
 import shared from "../../../Styles/Shared.module.css";
 import styles from "./PersonalInformation.module.css";
 
@@ -21,10 +20,6 @@ const PersonalInformation = ({ user }) => {
     };
     setStatus({ type: "saving", message: "" });
     try {
-      if (changes.email !== user.email) {
-        const owners = await fetchUsersByEmail(changes.email);
-        if (owners.some((owner) => owner.id !== user.id)) throw new Error("Another account already uses this email.");
-      }
       await updateProfile(changes);
       setStatus({ type: "saved", message: "Your details have been saved." });
     } catch (err) {

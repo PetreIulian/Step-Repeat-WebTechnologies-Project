@@ -17,7 +17,7 @@ Sample data used across all stages:
 
 ## How to run
     cp .env.example .env && docker compose up -d  # MariaDB, port from .env
-    cp backend/.env.example backend/.env         # same DB_* values as .env
+    cp backend/.env.example backend/.env         # same DB_* values as .env, plus your own JWT_SECRET
     cd backend && npm install && npm run dev    # terminal 1, port 3001
     cd frontend && npm install && npm run dev   # terminal 2, port 5173
 
@@ -27,6 +27,7 @@ The stage 1 mockup still opens directly from `index.html`.
 | Tool    | Used for                                                   |
 | ---     | ---                                                        |
 | Claude Code | Stage 9: Express backend, validation, tests             |
+| Claude  | Stage 11: JWT authentication, data ownership, tests         |
 | Gemini  | Modern UI/UX design ideas and responsive CSS layout fixing.|
 
 ## Status
@@ -40,7 +41,8 @@ The stage 1 mockup still opens directly from `index.html`.
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
-- [ ] Stage 11: authentication with JWT
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose
 
 ## Stage 2: data logic
 Plain JavaScript, no DOM. `adidasi.js` holds the array and the functions
@@ -88,7 +90,8 @@ routes, server side validation and CORS. Data is still kept in memory and
 resets on restart. Resources: `/products`, `/swiper`, `/questions`,
 `/reviews`, `/users`, `/addresses`, `/orders`.
 
-Check the routes with curl (id 1 is the first review after a restart):
+Check the routes with curl (id 1 is the first review after a restart; since
+stage 11 `/reviews` also needs the `Authorization` header shown there):
 
     curl -s -w ' -> %{http_code}\n' http://localhost:3001/reviews
     curl -s -w ' -> %{http_code}\n' -X POST http://localhost:3001/reviews -H "Content-Type: application/json" -d '{"title":"From curl","productId":1}'
@@ -121,3 +124,39 @@ Reset to the test data (deletes everything added since):
 `npm test` in `backend/` checks the API against the running database,
 including an SQL injection attempt and an invalid foreign key.
 
+## Stage 11: authentication
+Register and login with bcrypt hashed passwords and JWT. Every review, address
+and order belongs to a user, and the user id always comes from the token, never
+from the request. Another user's item answers 404, exactly like a missing one.
+`/checkout` and `/profile` are private and redirect to `/login`. The catalog
+(`/products`, `/swiper`, `/questions`, `/categories`) can be read without an
+account, but writing needs a token. The product page shows only your own reviews.
+
+Demo accounts: alex.morgan@example.com and bianca.pop@example.com, password
+parola123. Reset the database once, because the `users` table changed:
+
+    docker compose down -v
+    docker compose up -d
+
+The server does not start without a `JWT_SECRET` of at least 32 characters in
+`backend/.env`. Generate your own:
+
+    node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+
+| Route | Body | Answer |
+| --- | --- | --- |
+| `POST /auth/register` | `nume`, `email`, `parola` | 201 `{ token, user }`, 409 if the email is used |
+| `POST /auth/login` | `email`, `parola` | `{ token, user }`, 401 with one message for any mistake |
+| `GET /auth/me` | | the current user |
+| `PATCH /users/me` | profile fields | the updated user |
+| `PATCH /users/me/password` | `parolaCurenta`, `parolaNoua` | 204 |
+| `DELETE /users/me` | | 204, also deletes the user's data |
+
+    TOKEN=$(curl -s -X POST localhost:3001/auth/login -H "Content-Type: application/json" -d '{"email":"alex.morgan@example.com","parola":"parola123"}' | node -pe "JSON.parse(require('fs').readFileSync(0)).token")
+    curl -s -w ' -> %{http_code}\n' localhost:3001/reviews
+    curl -s -w ' -> %{http_code}\n' -H "Authorization: Bearer $TOKEN" localhost:3001/reviews
+    curl -s -w ' -> %{http_code}\n' -H "Authorization: Bearer $TOKEN" localhost:3001/reviews/3
+
+The answers are 401, Alex's two reviews, and 404 (review 3 belongs to Bianca).
+The token is kept in `localStorage`, which any script on the page could read;
+a production app would use an `httpOnly` cookie.

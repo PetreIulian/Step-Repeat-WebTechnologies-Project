@@ -10,6 +10,7 @@ import ProductDetailPage from './Pages/ProductDetails/ProductDetails.jsx'
 import PageNotFound from './Pages/PageNotFound/PageNotFound.jsx'
 import Checkout from './Pages/Checkout/Checkout.jsx'
 import Profile from './Pages/Profile/Profile.jsx'
+import Auth from './Pages/Auth/Auth.jsx'
 import ProtectedRoute from './Components/ProtectedRoute/ProtectedRoute.jsx'
 import { CartProvider } from './Context/CartContext';
 import { FavoriteProvider } from './Context/FavoriteContext';
@@ -33,6 +34,8 @@ const AppContent = () => {
       <Route path="/shop" element={<Shop />} />
       <Route path="/faq" element={<FAQ />} />
       <Route path="/products/:id" element={<ProductDetailPage />} />
+      <Route path="/login" element={<Auth mode="signin" />} />
+      <Route path="/register" element={<Auth mode="register" />} />
       <Route element={<ProtectedRoute />}>
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/profile" element={<Profile />} />

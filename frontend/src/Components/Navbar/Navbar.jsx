@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Icon from '../Icon/Icon.jsx';
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../../Context/CartContext.jsx";
 import { useFavorites } from "../../Context/FavoriteContext.jsx";
 import { useAuth } from "../../Context/AuthContext.jsx";
@@ -34,6 +34,7 @@ import Logo from '../../Assets/Logo.svg';
 import ArrowRightIcon from '../../Assets/Icons/ProfileHover/arrow-right.svg';
 import ChevronRightIcon from '../../Assets/Icons/ProfileHover/chevron-right.svg';
 import PackageIcon from '../../Assets/Icons/ProfileHover/package.svg';
+import LogOutIcon from '../../Assets/Icons/Profile/log-out.svg';
 import MessageCircleIcon from '../../Assets/Icons/ProfileHover/message-circle.svg';
 
 const PROFILE_LINKS = [
@@ -46,6 +47,7 @@ const Navbar = () => {
   const { cartItems, removeFromCart, subtotal, totalItems } = useCart();
   const { favoriteItems, removeFromFavorites } = useFavorites();
   const { user, openAuth, signOut } = useAuth();
+  const navigate = useNavigate();
   const totalFavorites = favoriteItems.length;
 
   const [isScrolled, setIsScrolled] = useState(false);
@@ -115,6 +117,12 @@ const Navbar = () => {
   const closeProfile = () => {
     setIsProfileOpen(false);
     setIsMenuOpen(false);
+  };
+
+  const handleSignOut = () => {
+    signOut();
+    closeProfile();
+    navigate("/login");
   };
 
   return (
@@ -295,7 +303,7 @@ const Navbar = () => {
                         My account
                         <Icon src={ArrowRightIcon} size={18} />
                       </Link>
-                      <button className={styles['outline-btn']} onClick={() => { signOut(); closeProfile(); }}>Sign out</button>
+                      <button className={styles['outline-btn']} onClick={handleSignOut}>Sign out</button>
                     </div>
                   </>
                 ) : (
@@ -328,6 +336,15 @@ const Navbar = () => {
               </div>
             )}
           </div>
+
+          {user && (
+            <>
+              <Link to="/profile" className={styles['user-name']} title={user.nume} onClick={closeProfile}>{user.nume}</Link>
+              <button className={styles['action-button']} aria-label="Sign out" title="Sign out" onClick={handleSignOut} data-testid="logout">
+                <Icon src={LogOutIcon} size={20} className={styles['logout-icon']} />
+              </button>
+            </>
+          )}
         </section>
       </div>
       

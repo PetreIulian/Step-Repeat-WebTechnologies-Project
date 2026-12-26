@@ -15,20 +15,20 @@ const OrderList = ({ orders, onOpen }) => orders.map((order, index) => (
   </React.Fragment>
 ));
 
-const MyOrders = ({ userId }) => {
+const MyOrders = () => {
   const [orders, setOrders] = useState([]);
   const [status, setStatus] = useState("loading");
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
-    fetchOrders(userId)
+    fetchOrders()
       .then((list) => {
         setOrders(list);
         setStatus("ready");
       })
       .catch(() => setStatus("error"));
-  }, [userId]);
+  }, []);
 
   const openOrder = (order) => {
     setShowAll(false);

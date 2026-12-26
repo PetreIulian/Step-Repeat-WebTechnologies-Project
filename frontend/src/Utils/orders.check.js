@@ -8,9 +8,9 @@ const fields = {
 };
 const cartItems = [{ id: 1, name: "Shoe", variant: "Black · EU 42", price: 120, quantity: 2, image: "x.png", extra: "dropped" }];
 const delivery = { id: "standard", title: "Standard delivery", price: 20 };
-const order = buildOrder({ fields, cartItems, delivery, userId: 7, now: new Date("2026-11-30T10:00:00Z") });
+const order = buildOrder({ fields, cartItems, delivery, now: new Date("2026-11-30T10:00:00Z") });
 
-assert.equal(order.userId, 7);
+assert.ok(!("userId" in order), "the owner comes from the token");
 assert.match(order.number, /^SR-2026-\d{4}$/);
 assert.equal(order.payment, "Card ending in 4242");
 assert.ok(!JSON.stringify(order).includes("4242 4242"), "full card number must not be saved");
@@ -19,6 +19,6 @@ assert.equal(order.address, "Strada Test 1, Cluj-Napoca, 400001, Romania");
 assert.deepEqual(order.items, [{ productId: 1, name: "Shoe", variant: "Black · EU 42", price: 120, quantity: 2, image: "x.png" }]);
 assert.equal(orderTotal(order), 260);
 assert.equal(formatRon(1268), "1,268 RON");
-assert.equal(buildOrder({ fields: { ...fields, payment: "cash" }, cartItems, delivery, userId: 7 }).payment, "Cash on delivery");
+assert.equal(buildOrder({ fields: { ...fields, payment: "cash" }, cartItems, delivery }).payment, "Cash on delivery");
 
 console.log("orders: all checks passed");

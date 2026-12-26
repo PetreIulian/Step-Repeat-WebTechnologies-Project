@@ -5,5 +5,5 @@ export default createCrudRouter({
   table: "addresses",
   schema: addressSchema,
   notFound: "Adresa nu există",
-  filterBy: "userId",
+  owned: true,
 });

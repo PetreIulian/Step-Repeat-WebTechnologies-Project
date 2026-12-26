@@ -9,10 +9,9 @@ export const formatRon = (amount) => `${amount.toLocaleString("en-US")} RON`;
 export const formatDate = (isoDate, options = { day: "numeric", month: "long", year: "numeric" }) =>
   new Date(isoDate).toLocaleDateString("en-GB", options);
 
-export const buildOrder = ({ fields, cartItems, delivery, userId, now = new Date() }) => {
+export const buildOrder = ({ fields, cartItems, delivery, now = new Date() }) => {
   const cardDigits = (fields.cardNumber ?? "").replace(/\D/g, "");
   return {
-    userId,
     number: `SR-${now.getFullYear()}-${String(Math.floor(Math.random() * 10000)).padStart(4, "0")}`,
     date: now.toISOString(),
     status: "Order placed",

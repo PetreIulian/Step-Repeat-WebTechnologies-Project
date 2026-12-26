@@ -1,11 +1,11 @@
 import React from "react";
-import { Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../../Context/AuthContext.jsx";
-import shared from "../../Styles/Shared.module.css";
 import styles from "./ProtectedRoute.module.css";
 
 const ProtectedRoute = () => {
-  const { user, isLoading, openAuth } = useAuth();
+  const { user, isLoading } = useAuth();
+  const location = useLocation();
 
   if (isLoading) {
     return (
@@ -16,18 +16,7 @@ const ProtectedRoute = () => {
     );
   }
 
-  if (!user) {
-    return (
-      <div className={`status-screen ${styles.gate}`}>
-        <h1 className={styles.title}>Sign in to continue</h1>
-        <p className={shared['muted-text']}>You need an account to see this page.</p>
-        <div className={shared['modal-actions']}>
-          <button type="button" className={shared['secondary-button']} onClick={() => openAuth("register")}>Create an account</button>
-          <button type="button" className={shared['primary-button']} onClick={() => openAuth("signin")}>Sign in</button>
-        </div>
-      </div>
-    );
-  }
+  if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
 
   return <Outlet />;
 };

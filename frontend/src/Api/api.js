@@ -1,12 +1,37 @@
 export const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 
+const TOKEN_KEY = "token";
+
+export const getToken = () => {
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+};
+
+export const setToken = (token) => {
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    else localStorage.removeItem(TOKEN_KEY);
+  } catch {
+  }
+};
+
+let onUnauthorized = () => {};
+export const setUnauthorizedHandler = (handler) => {
+  onUnauthorized = handler;
+};
+
 async function send(path, method = "GET", body) {
+  const token = getToken();
   const response = await fetch(`${API_URL}${path}`, {
     method,
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...(token && { Authorization: `Bearer ${token}` }) },
     body: body ? JSON.stringify(body) : undefined,
   });
   if (!response.ok) {
+    if (response.status === 401 && token && !path.startsWith("/auth/")) onUnauthorized();
     const reply = await response.json().catch(() => ({}));
     const error = new Error(reply.error || `Eroare server: ${response.status}`);
     error.status = response.status;
@@ -33,17 +58,18 @@ export const addReview = (review) => send("/reviews", "POST", review);
 export const updateReview = (id, changes) => send(`/reviews/${id}`, "PATCH", changes);
 export const deleteReview = (id) => send(`/reviews/${id}`, "DELETE");
 
-export const fetchUser = (id) => send(`/users/${id}`, "GET");
-export const fetchUsersByEmail = (email) => send(`/users?email=${encodeURIComponent(email)}`, "GET");
-export const createUser = (user) => send("/users", "POST", user);
-export const updateUser = (id, changes) => send(`/users/${id}`, "PATCH", changes);
-export const deleteUser = (id) => send(`/users/${id}`, "DELETE");
+export const login = (email, parola) => send("/auth/login", "POST", { email, parola });
+export const register = (nume, email, parola) => send("/auth/register", "POST", { nume, email, parola });
+export const fetchMe = () => send("/auth/me");
 
-export const fetchAddresses = (userId) => send(`/addresses?userId=${userId}`, "GET");
+export const updateMe = (changes) => send("/users/me", "PATCH", changes);
+export const updatePassword = (parolaCurenta, parolaNoua) => send("/users/me/password", "PATCH", { parolaCurenta, parolaNoua });
+export const deleteMe = () => send("/users/me", "DELETE");
+
+export const fetchAddresses = () => send("/addresses");
 export const createAddress = (address) => send("/addresses", "POST", address);
 export const updateAddress = (id, changes) => send(`/addresses/${id}`, "PATCH", changes);
 export const deleteAddress = (id) => send(`/addresses/${id}`, "DELETE");
 
-export const fetchOrders = (userId) => send(`/orders?userId=${userId}`).then((orders) => orders.reverse());
+export const fetchOrders = () => send("/orders").then((orders) => orders.reverse());
 export const createOrder = (order) => send("/orders", "POST", order);
-export const deleteOrder = (id) => send(`/orders/${id}`, "DELETE");

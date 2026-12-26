@@ -104,6 +104,28 @@
       transform: scale(125%);
 }
 
+.user-name {
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--font-paragraph);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+}
+
+@media (max-width: 1200px) {
+      .user-name {
+            display: none;
+      }
+}
+
+.logout-icon {
+      color: var(--primary-accents);
+}
+
 .menu-toggle {
       display: none;
       background: none;

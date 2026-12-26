@@ -18,8 +18,8 @@ async function withItems(orders) {
   }));
 }
 
-async function getOrder(id) {
-  const [rows] = await pool.query("SELECT * FROM orders WHERE id = ?", [id]);
+async function getOrder(id, userId) {
+  const [rows] = await pool.query("SELECT * FROM orders WHERE id = ? AND userId = ?", [id, userId]);
   return (await withItems(rows))[0] ?? null;
 }
 
@@ -29,15 +29,13 @@ async function loadOrder(req, res) {
     res.status(400).json({ error: "Id invalid" });
     return null;
   }
-  const order = await getOrder(id);
+  const order = await getOrder(id, req.user.id);
   if (!order) res.status(404).json({ error: "Comanda nu există" });
   return order;
 }
 
 router.get("/", async (req, res) => {
-  const [rows] = req.query.userId === undefined
-    ? await pool.query("SELECT * FROM orders ORDER BY id")
-    : await pool.query("SELECT * FROM orders WHERE userId = ? ORDER BY id", [req.query.userId]);
+  const [rows] = await pool.query("SELECT * FROM orders WHERE userId = ? ORDER BY id", [req.user.id]);
   res.json(await withItems(rows));
 });
 
@@ -57,7 +55,7 @@ router.post("/", async (req, res) => {
     const [result] = await conn.query(
       `INSERT INTO orders (userId, number, date, status, deliveryTitle, deliveryPrice, payment, address, contactName, contactEmail, contactPhone)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [o.userId, o.number, new Date(o.date), o.status, o.delivery.title, o.delivery.price, o.payment, o.address,
+      [req.user.id, o.number, new Date(o.date), o.status, o.delivery.title, o.delivery.price, o.payment, o.address,
         o.contact?.name ?? null, o.contact?.email ?? null, o.contact?.phone ?? null]
     );
     for (const item of o.items) {
@@ -68,7 +66,7 @@ router.post("/", async (req, res) => {
       );
     }
     await conn.commit();
-    res.status(201).json(await getOrder(result.insertId));
+    res.status(201).json(await getOrder(result.insertId, req.user.id));
   } catch (err) {
     await conn.rollback();
     throw err;
@@ -80,7 +78,7 @@ router.post("/", async (req, res) => {
 router.delete("/:id", async (req, res) => {
   const order = await loadOrder(req, res);
   if (!order) return;
-  await pool.query("DELETE FROM orders WHERE id = ?", [order.id]);
+  await pool.query("DELETE FROM orders WHERE id = ? AND userId = ?", [order.id, req.user.id]);
   res.status(204).end();
 });
 

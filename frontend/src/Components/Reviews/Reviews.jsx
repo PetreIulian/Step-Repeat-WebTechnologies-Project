@@ -1,10 +1,28 @@
 import { useEffect, useState } from "react";
 import { fetchReviews, addReview, updateReview, deleteReview } from "../../Api/api.js";
+import { useAuth } from "../../Context/AuthContext.jsx";
+import shared from "../../Styles/Shared.module.css";
 import ReviewForm from "./ReviewsPageComponents/ReviewForm.jsx";
 import ReviewList from "./ReviewsPageComponents/ReviewList.jsx";
 import styles from "./Reviews.module.css";
 
 export default function Reviews({ productId }) {
+  const { user, isLoading, openAuth } = useAuth();
+
+  if (isLoading) return null;
+  if (user) return <MyReviews key={user.id} productId={productId} />;
+
+  return (
+    <section className={styles.page}>
+      <h2>My reviews</h2>
+      <p>
+        <button type="button" className={shared['text-button']} onClick={() => openAuth("signin")}>Sign in</button> to add and see your reviews.
+      </p>
+    </section>
+  );
+}
+
+function MyReviews({ productId }) {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -41,7 +59,7 @@ export default function Reviews({ productId }) {
 
   return (
     <section className={styles.page}>
-      <h2>Reviews</h2>
+      <h2>My reviews</h2>
       {editingId === null && <ReviewForm onSubmit={handleAdd} />}
       {loading && <p data-testid="loading">Loading reviews...</p>}
       {error && <p data-testid="error">Error loading reviews: {error}</p>}

@@ -16,7 +16,6 @@ export const productSchema = {
   size: { type: "string", values: SIZES, required: true },
   price,
   color: { type: "string", values: COLORS, required: true },
-  colorCount: text(),
   image: text(500),
 };
 
@@ -39,18 +38,25 @@ export const reviewSchema = {
   recommended: { type: "boolean", default: false },
 };
 
+export const BCRYPT_COST = 10;
+const PAROLA_MIN = 8;
+const email = { ...requiredText(), pattern: /^[^\s@]+@[^\s@]+$/ };
+
+export const registerSchema = { nume: requiredText(), email };
+
+export function eroareParola(parola) {
+  return typeof parola === "string" && parola.length >= PAROLA_MIN ? null : `Parola trebuie să aibă minimum ${PAROLA_MIN} caractere`;
+}
+
 export const userSchema = {
   firstName: requiredText(),
   lastName: requiredText(),
-  email: { ...requiredText(), pattern: /^[^\s@]+@[^\s@]+$/ },
+  email,
   phone: { ...text(30), default: "" },
   newsletter: { type: "boolean", default: false },
-  salt: requiredText(),
-  passwordHash: { ...requiredText(), pattern: /^[0-9a-f]{64}$/ },
 };
 
 export const addressSchema = {
-  userId: requiredId,
   label: { type: "string", values: ADDRESS_LABELS, required: true },
   street: requiredText(),
   details: { ...text(), default: "" },
@@ -62,7 +68,6 @@ export const addressSchema = {
 };
 
 export const orderSchema = {
-  userId: requiredId,
   number: requiredText(),
   date: requiredText(30),
   status: { type: "string", values: ORDER_STEPS, default: ORDER_STEPS[0] },

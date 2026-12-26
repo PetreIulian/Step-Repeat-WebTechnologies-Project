@@ -8,6 +8,8 @@ import usersRouter from "./routes/users.js";
 import addressesRouter from "./routes/addresses.js";
 import ordersRouter from "./routes/orders.js";
 import categoriesRouter from "./routes/categories.js";
+import authRouter from "./routes/auth.js";
+import { requireAuth, requireAuthForWrites } from "./middleware/auth.js";
 
 const app = express();
 
@@ -18,13 +20,15 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.use("/products", productsRouter);
-app.use("/swiper", swiperRouter);
-app.use("/questions", questionsRouter);
-app.use("/reviews", reviewsRouter);
-app.use("/users", usersRouter);
-app.use("/addresses", addressesRouter);
-app.use("/orders", ordersRouter);
+app.use("/auth", authRouter);
+
+app.use("/products", requireAuthForWrites, productsRouter);
+app.use("/swiper", requireAuthForWrites, swiperRouter);
+app.use("/questions", requireAuthForWrites, questionsRouter);
+app.use("/reviews", requireAuth, reviewsRouter);
+app.use("/users", requireAuth, usersRouter);
+app.use("/addresses", requireAuth, addressesRouter);
+app.use("/orders", requireAuth, ordersRouter);
 app.use("/categories", categoriesRouter);
 
 app.use((req, res) => {
@@ -36,7 +40,7 @@ app.use((err, req, res, next) => {
     return res.status(400).json({ error: "Elementul legat nu există" });
   }
   if (err.code === "ER_DUP_ENTRY") {
-    return res.status(400).json({ error: "Valoarea există deja" });
+    return res.status(409).json({ error: "Valoarea există deja" });
   }
   console.error(err);
   const status = err.status || 500;

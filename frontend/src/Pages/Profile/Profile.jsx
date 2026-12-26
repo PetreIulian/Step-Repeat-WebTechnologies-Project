@@ -32,7 +32,7 @@ const Profile = () => {
 
         <div className={styles.overview}>
           <PersonalInformation user={user} />
-          <MyOrders userId={user.id} />
+          <MyOrders />
           <SavedAddresses user={user} />
           <AccountSettings />
         </div>

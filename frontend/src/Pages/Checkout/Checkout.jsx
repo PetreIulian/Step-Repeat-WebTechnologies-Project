@@ -27,12 +27,11 @@ const DELIVERY_OPTIONS = [
 
 const BREADCRUMB = [{ label: "Home", to: "/" }, { label: "Shopping bag" }, { label: "Checkout" }];
 
-const saveShippingAddress = async (fields, user) => {
-  const saved = await fetchAddresses(user.id);
+const saveShippingAddress = async (fields) => {
+  const saved = await fetchAddresses();
   const isKnown = saved.some((address) => address.street === fields.street && address.postalCode === fields.postalCode);
   if (isKnown) return;
   await createAddress({
-    userId: user.id,
     label: saved.length === 0 ? "Home" : "Other",
     street: fields.street,
     details: fields.details,
@@ -45,7 +44,7 @@ const saveShippingAddress = async (fields, user) => {
 };
 
 const Checkout = () => {
-  const { user, signOut, openAuth } = useAuth();
+  const { user, signOut } = useAuth();
   const { cartItems, clearCart } = useCart();
   const [deliveryId, setDeliveryId] = useState("standard");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -59,8 +58,8 @@ const Checkout = () => {
     setError("");
     setIsSubmitting(true);
     try {
-      const order = await createOrder(buildOrder({ fields, cartItems, delivery, userId: user.id }));
-      if (fields.saveAddress) await saveShippingAddress(fields, user);
+      const order = await createOrder(buildOrder({ fields, cartItems, delivery }));
+      if (fields.saveAddress) await saveShippingAddress(fields);
       clearCart();
       setPlacedOrder(order);
       window.scrollTo(0, 0);
@@ -69,11 +68,6 @@ const Checkout = () => {
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const switchUser = () => {
-    signOut();
-    openAuth("signin");
   };
 
   return (
@@ -93,7 +87,7 @@ const Checkout = () => {
         ) : (
           <div className={styles.columns}>
             <div className={styles['form-column']}>
-              <CustomerDetails user={user} onSwitchUser={switchUser} />
+              <CustomerDetails user={user} onSwitchUser={signOut} />
               <ShippingAddress user={user} />
               <DeliveryMethod options={DELIVERY_OPTIONS} selectedId={deliveryId} onSelect={setDeliveryId} />
               <PaymentMethod />

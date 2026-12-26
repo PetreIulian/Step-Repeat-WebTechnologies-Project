@@ -14,7 +14,7 @@ const ShippingAddress = ({ user }) => {
   const [saveAddress, setSaveAddress] = useState(true);
 
   useEffect(() => {
-    fetchAddresses(user.id)
+    fetchAddresses()
       .then((list) => {
         setAddresses(list);
         const fallback = list.find((address) => address.isDefault);
@@ -24,7 +24,7 @@ const ShippingAddress = ({ user }) => {
         }
       })
       .catch(() => {});
-  }, [user.id]);
+  }, []);
 
   const pick = (address) => {
     setSelected(address);

@@ -10,7 +10,7 @@ export default function ProductCard({ product, onAddToCart, addToFavorites }) {
           <Link to={`/products/${product.id}`}>
             <h4 data-testid="item-title">{product.title}</h4>
           </Link>
-          <span className={s["product-color-info"]}>{product.colorCount}</span>
+          <span className={s["product-color-info"]}>{product.color}</span>
         </div>
         <button className={s["wishlist-btn"]} aria-label="Add to wishlist" onClick={() => addToFavorites(product)}>
           <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

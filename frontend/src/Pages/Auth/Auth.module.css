@@ -1,0 +1,6 @@
+.page {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 180px 16px 64px;
+      font-family: var(--font-paragraph);
+}

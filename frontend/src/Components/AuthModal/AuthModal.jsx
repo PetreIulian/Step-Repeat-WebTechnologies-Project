@@ -7,11 +7,12 @@ import styles from "./AuthModal.module.css";
 
 const MIN_PASSWORD_LENGTH = 8;
 
-const AuthForm = ({ mode, onSwitch }) => {
+export const AuthForm = ({ mode, onSwitch }) => {
   const { signIn, register } = useAuth();
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const isRegister = mode === "register";
+  const testId = isRegister ? "register" : "login";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -36,23 +37,21 @@ const AuthForm = ({ mode, onSwitch }) => {
         {isRegister ? "Create an account to save your addresses and follow your orders." : "Sign in for a smoother checkout and keep track of your next favorite pair."}
       </p>
       {isRegister && (
-        <div className={shared.row}>
-          <FormField label="First name *" name="firstName" autoComplete="given-name" required />
-          <FormField label="Last name *" name="lastName" autoComplete="family-name" required />
-        </div>
+        <FormField label="Full name *" name="name" autoComplete="name" maxLength={100} required />
       )}
-      <FormField label="Email address *" type="email" name="email" autoComplete="email" required />
+      <FormField label="Email address *" type="email" name="email" autoComplete="email" data-testid={`${testId}-email`} required />
       <FormField
         label="Password *"
         type="password"
         name="password"
         autoComplete={isRegister ? "new-password" : "current-password"}
         minLength={isRegister ? MIN_PASSWORD_LENGTH : undefined}
+        data-testid={`${testId}-password`}
         required
       />
       {isRegister && <FormField label="Confirm password *" type="password" name="confirm" autoComplete="new-password" required />}
-      {error && <p className={shared['form-error']} role="alert">{error}</p>}
-      <button type="submit" className={shared['primary-button']} disabled={isSubmitting}>
+      {error && <p className={shared['form-error']} role="alert" data-testid={`${testId}-error`}>{error}</p>}
+      <button type="submit" className={shared['primary-button']} disabled={isSubmitting} data-testid={`${testId}-submit`}>
         {isSubmitting ? "Please wait…" : isRegister ? "Create account" : "Sign in"}
       </button>
       <p className={styles.switch}>
